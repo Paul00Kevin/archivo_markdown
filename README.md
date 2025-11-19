@@ -1,104 +1,92 @@
-Proyecto de Ejemplo con CI/CD
+# Ejemplo Práctico con CI/CD
 
-Este repositorio demuestra el ciclo completo de Integración Continua (CI) y Entrega Continua (CD) hasta la construcción automática de un package Node.js, incluyendo:
+Este documento explica el proceso completo de Integración Continua (CI) y Entrega Continua (CD) aplicado a un proyecto de Node.js. El objetivo es mostrar cómo se genera automáticamente un package mediante GitHub Actions. El flujo ejecuta las siguientes tareas: instalación de dependencias, ejecución de pruebas unitarias, construcción del proyecto y generación de un artefacto descargable. Todo el proceso es automático mediante GitHub Actions.
 
-Instalación de dependencias
+---
 
-Ejecución de pruebas unitarias
+## Integración Continua (CI)
 
-Construcción del package
+Cada vez que se realiza un push o se crea un pull request, el sistema ejecuta los siguientes pasos: instalación de dependencias del proyecto, ejecución de pruebas unitarias, verificación de que el build se genere correctamente y reporte de errores en caso de fallos.
 
-Generación del artefacto listo para descargar
+---
 
-Todo esto realizado automáticamente mediante GitHub Actions.
+## Entrega Continua (CD)
 
-🛠️ ¿Qué es CI/CD?
-✔️ Integración Continua (CI)
+Cuando el proceso de CI se completa sin errores, se genera automáticamente un artefacto listo para distribución. En este proyecto, la etapa de CD produce un archivo comprimido que contiene el directorio `dist/`.
 
-Es la práctica de integrar cambios en el código de manera automática.
-Cada vez que hacemos un push o un pull request, se ejecutan procesos como:
+---
 
-Instalación de dependencias
+## Flujo de CI/CD Implementado
 
-Ejecución de pruebas
-
-Validación del build
-
-Reporte de errores
-
-✔️ Entrega Continua (CD)
-
-Una vez superado el proceso de CI, el código está listo para generar un artefacto o package para distribución.
-En este proyecto, CD genera un artefacto .zip con el contenido del directorio dist/.
-
-🚀 Flujo de CI/CD implementado
-
-Cada vez que realizo un push a la rama main:
-
-GitHub Actions se activa automáticamente.
-
-El pipeline ejecuta:
+Cuando se realiza un push a la rama `main`, GitHub Actions se activa automáticamente y ejecuta los siguientes comandos:
 
 npm install
-
 npm test
-
 npm run build
 
-El script de build genera la carpeta dist/.
 
-GitHub Actions comprime dist/ y crea un artefacto disponible para descargar en la sección Actions > Artifacts.
+El comando de build genera la carpeta `dist/`. Finalmente, GitHub Actions comprime esta carpeta y genera un artefacto disponible para descargar desde la sección Actions > Artifacts.
 
-📁 Estructura del Proyecto
+---
+
+## Estructura del Proyecto
+
 src/
 └── index.js
 
 tests/
 └── math.test.js
 
-dist/            ← generado automáticamente por el build
+dist/ ← generado automáticamente por el build
 
 .github/
 └── workflows/
-    └── ci.yml   ← workflow del pipeline
+└── ci.yml ← archivo del pipeline
 
 package.json
 README.md
 
-🧪 Pruebas unitarias
 
-Este proyecto incluye pruebas básicas ubicadas en tests/math.test.js.
+---
 
-Ejemplo:
+## Pruebas Unitarias
 
+Las pruebas se encuentran en el archivo:
+
+tests/math.test.js
+
+
+Ejemplo de prueba:
+
+```js
 const sum = (a, b) => a + b;
 
 test('la suma de 2 + 2 debe ser 4', () => {
     expect(sum(2, 2)).toBe(4);
 });
 
-
-Para ejecutarlas manualmente:
+Para ejecutar las pruebas manualmente se usa:
 
 npm test
 
-🏗️ Construcción del package
+Construcción del Package
 
 El comando:
 
 npm run build
 
-
-Genera la carpeta dist/ y copia allí los archivos necesarios para el package.
-
-Ejemplo típico generado:
+Genera la carpeta dist/ donde se ubican los archivos finales del package. Ejemplo del resultado:
 
 dist/
 └── index.js
 
-🤖 Archivo del workflow (CI/CD)
+Archivo de Workflow (CI/CD)
 
-Ubicado en .github/workflows/ci.yml:
+El archivo del pipeline se encuentra en:
+
+.github/workflows/ci.yml
+
+Contenido completo del workflow:
 
 name: CI/CD Pipeline
 

@@ -1,5 +1,5 @@
 function hello() {
-    return "Hola desde CI/CD!";
+    return "Saludos de Kevin Benalcazar";
 }
 
 module.exports = { hello };
